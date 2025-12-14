@@ -1,0 +1,101 @@
+# SQL + Power BI Assignment – Approach Summary
+
+## Track Chosen
+
+I chose **Track 2 – SQL + BI Tool** for this assignment.  
+All data preparation and aggregation were performed using **SQLite (DB Browser for SQLite)**, and the final dashboard was built using **Power BI**.
+
+---
+
+## Data Understanding (A1)
+
+The analysis is based on the Brazilian eCommerce (Olist) dataset.  
+Only the required tables were used:
+
+- orders
+- customers
+- order_items
+- order_payments
+- products
+
+Each table was reviewed to understand:
+
+- Number of rows and columns
+- Sample records
+- Primary and foreign key relationships
+
+Key relationships identified:
+
+- `orders.order_id` → `order_items.order_id`
+- `orders.customer_id` → `customers.customer_id`
+- `order_items.product_id` → `products.product_id`
+- `orders.order_id` → `order_payments.order_id`
+
+---
+
+## Data Preparation (A2)
+
+A single enriched table named **orders_enriched** was created with one row per order item.  
+This table combines order, customer, product, item, and payment information.
+
+Assumptions:
+
+- Only completed or near-complete orders were included (`delivered`, `shipped`, `approved`, `invoiced`).
+- Cancelled and unavailable orders were excluded to ensure revenue accuracy.
+
+A derived column `order_purchase_date` was created from the purchase timestamp to support time-based analysis.
+
+---
+
+## KPIs and Aggregations (A3–A7)
+
+Using the enriched dataset, the following were created:
+
+- **Overall KPIs**: total orders, total revenue, average order value, and date range
+- **Yearly summary**: year-wise orders, revenue, and average order value
+- **Monthly sales trends**: aggregated by year-month for BI usage
+- **Product category performance**: top 10 categories by revenue
+- **State-level performance**: customer count, orders, revenue, and AOV by state
+- **Delivery performance**: actual vs estimated delivery times aggregated by state
+
+All outputs were created as **physical tables** to allow reuse and export.
+
+---
+
+## Data Exports (A8)
+
+The following tables were exported as CSV files for BI consumption:
+
+- orders_enriched
+- monthly_sales
+- category_performance
+- state_performance
+- delivery_summary_by_state
+
+---
+
+## BI Dashboard (Part B)
+
+Power BI was used to build a two-page interactive dashboard:
+
+### Page 1 – Sales Overview
+
+- KPI cards for revenue, orders, AOV, and unique customers
+- Monthly revenue trend line chart
+- Top product categories by revenue
+- State-level performance using a map
+- Interactive filters for time period, payment type and order status
+
+### Page 2 – Customers & Delivery
+
+- Average delivery time by state
+- Customer-level or state-wise revenue analysis
+- Key business insights highlighted using text annotations
+
+---
+
+## Tools Used
+
+- SQLite (DB Browser for SQLite)
+- SQL
+- Power BI
